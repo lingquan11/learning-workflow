@@ -1,5 +1,7 @@
 [English](#english) | [中文](#中文)
 
+![Python](https://img.shields.io/badge/Python-111111?style=flat-square) ![License: MIT](https://img.shields.io/badge/License:_MIT-555555?style=flat-square)
+
 ---
 
 ## English
