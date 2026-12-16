@@ -41,7 +41,7 @@ Running `sync.py` copies every shared file into the target repository and writes
 
 # learning-workflow
 
-两个学习仓库（[cpp-matmul-performance](https://github.com/lingquan11/cpp-matmul-performance)、[IC-Design-Learning](https://github.com/lingquan11/IC-Design-Learning)）共用的工作流：规则、提示词、模板和进度脚本的**唯一来源**。AI-Infra-Learning 已于 2026-11-27 退出，改作 [ai-infra-plan](https://github.com/lingquan11/ai-infra-plan) 的代码仓库。
+三个学习仓库（[cpp-matmul-performance](https://github.com/lingquan11/cpp-matmul-performance)、[AI-Infra-Learning](https://github.com/lingquan11/AI-Infra-Learning)、[IC-Design-Learning](https://github.com/lingquan11/IC-Design-Learning)）共用的工作流：规则、提示词、模板和进度脚本的**唯一来源**。
 
 ## 三栏学习
 | 栏 | 谁 | 怎么做 |
