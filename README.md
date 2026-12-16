@@ -8,31 +8,32 @@
 
 # learning-workflow
 
-The workflow shared by the three learning repositories ([cpp-matmul-performance](https://github.com/lingquan11/cpp-matmul-performance), [AI-Infra-Learning](https://github.com/lingquan11/AI-Infra-Learning), [IC-Design-Learning](https://github.com/lingquan11/IC-Design-Learning)): the **single source** of the rules, prompts, templates and progress scripts.
+Shared workflow files for [cpp-matmul-performance](https://github.com/lingquan11/cpp-matmul-performance), [AI-Infra-Learning](https://github.com/lingquan11/AI-Infra-Learning), and [IC-Design-Learning](https://github.com/lingquan11/IC-Design-Learning). Rules, agent prompts, templates, and the progress checker live here and sync downstream via `sync.py`.
 
-## Three-Column Learning
-| Column | Who | How |
+## Three-Lane Workflow (Plus Optional Side Practice)
+| Lane | Owner | Workflow |
 |---|---|---|
-| Reading `Rxx` | Me | Read a chapter of a main textbook, no AI conversation; when done, tell Muse "read R03" |
-| Side line `Sxx` | Me (ask GPT when stuck) | Ready-made practice courses paired with the main textbook; optional and not counted in progress; when done, tell Muse "done S01" |
-| Coding `Pxx` | GPT | "start coding" … "end": guides me through writing the `[me]` code, runs the tests, archives |
-| Hands-on `Hxx` | Muse | "prepare the environment" / "do H02": sets up the environment, runs experiments and tools, organizes the results, archives; also records reading |
+| Reading `Rxx` | Me | Read the assigned chapter of the campaign's primary textbook without AI chat; tell Muse `"读完 R03"` (finished R03) when done |
+| Side practice `Sxx` (optional) | Me (with GPT hints if stuck) | External exercises paired with the textbook (e.g., LeetGPU, HDLBits); not counted toward progress; tell Muse `"做完 S01"` (finished S01) when done |
+| Coding `Pxx` | GPT | Say `"开始写代码"` (`"start coding"`) … `"结束"` (`"end"`): coaches me with graduated hints while I write `[me]` code, runs tests, and archives |
+| Hands-on `Hxx` | Muse | Say `"准备环境"` (`"prepare the environment"`) or `"做 H02"` (`"do H02"`): sets up toolchains, runs benchmarks and EDA flows, organizes data, archives results, and logs readings |
 
 ## Sync
 ```bash
+python sync.py ../cpp-matmul-performance
 python sync.py ../AI-Infra-Learning
 python sync.py ../IC-Design-Learning
 ```
-Syncing writes the learning repository's `start/WORKFLOW.lock`; the learning repositories' CI runs `progress.py --check`, which goes red if a shared file is edited directly. **To change a shared file, change it here only, then re-sync.**
+Running `sync.py` copies every shared file into the target repository and writes SHA-256 hashes to `start/WORKFLOW.lock`. Each downstream repository runs `progress.py --check` in CI, which fails if any shared file was modified directly. **Edit shared files here first, then re-sync.**
 
 ## Contents
 | File | Synced to | Purpose |
 |---|---|---|
-| `AGENTS.md` | Repository root | The division of work and trigger words for GPT and Muse |
-| `RULES.md` | `start/RULES.md` | All the rules (one page) |
-| `prompts/` | `start/prompts/` | coding-tutor, coding-archiver (GPT); hands-on (Muse) |
-| `templates/` | `start/templates/` | Campaigns (three tables), task cards, STATE, logs, README, experiment README |
-| `scripts/progress.py` | `start/scripts/` | The homepage three-column progress bars and outcomes table; checks line counts, links, status consistency, and shared-file versions |
+| `AGENTS.md` | Repository root | Role split and trigger phrases for GPT and Muse |
+| `RULES.md` | `start/RULES.md` | One-page rulebook |
+| `prompts/` | `start/prompts/` | Role prompts: `coding-tutor` and `coding-archiver` (GPT); `hands-on` (Muse) |
+| `templates/` | `start/templates/` | Templates for three-lane campaigns, task cards, `STATE.md`, logs, and READMEs |
+| `scripts/progress.py` | `start/scripts/` | Renders README progress bars and results table; checks line budgets, relative links, status consistency, and `WORKFLOW.lock` hashes |
 
 ---
 

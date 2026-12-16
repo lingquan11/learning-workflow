@@ -64,7 +64,7 @@ def main() -> int:
         version = "未提交"
     lines = [f"# learning-workflow {version}：由 sync.py 生成，不要手动修改"]
     lines += [f"{hashlib.sha256((repo / rel).read_bytes()).hexdigest()}  {rel}" for rel in sorted(files)]
-    (repo / "start" / "WORKFLOW.lock").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (repo / "start" / "WORKFLOW.lock").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"已同步 {len(files)} 个共享文件到 {repo}（learning-workflow {version}）")
     return 0
 
